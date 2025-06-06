@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: suitecrm-telegram-bot
+    restart: always
+    environment:
+      - TZ=Europe/Minsk
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    networks:
+      - suite-crm_suitecrm-net
+
+networks:
+  suite-crm_suitecrm-net:
+    external: true

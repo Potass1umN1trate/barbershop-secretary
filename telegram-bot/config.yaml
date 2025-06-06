@@ -1,0 +1,7 @@
+telegram_token: "7608611016:AAFPeZfKCe8jCWGS1kbFmMQfHR72AJyLZWg"
+suitecrm:
+  url: "http://suitecrm-app:8080"
+  client_id: "suitecrm"
+  client_secret: "secret"
+  username: "admin"
+  password: "admin123"
