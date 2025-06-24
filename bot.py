@@ -24,7 +24,8 @@ async def send_welcome(message: Message):
         "💈 Привет!\n"
         "Я – твой персональный барбер, готов сделать тебе идеальную стрижку!\n"
         "Забронируй удобное время прямо сейчас: [Записаться](https://dikidi.net/1865503)",
-        parse_mode="Markdown"
+        parse_mode="Markdown",
+        reply_markup=get_initial_keyboard()
     )
 
 @dp.callback_query(lambda c: c.data == 'tips')
