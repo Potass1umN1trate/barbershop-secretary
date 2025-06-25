@@ -1,22 +1,34 @@
 import os
 from aiogram import Bot, Dispatcher, types
-from aiogram.types import Message
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
 from aiogram.filters import CommandStart
-from aiogram.utils.keyboard import InlineKeyboardBuilder
 import asyncio
 
 TOKEN = os.getenv("BOT_TOKEN")
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
-# Initial inline keyboard setup
+# Initial reply keyboard setup
 def get_initial_keyboard():
-    builder = InlineKeyboardBuilder()
-    builder.button(text="На чай ☕️", callback_data="tips")
-    builder.button(text="Как добраться 📍", callback_data="how_to_get")
-    builder.adjust(1)
-    return builder.as_markup()
+    keyboard = ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text="Чаюха ☕️")],
+            [KeyboardButton(text="Как добраться 📍")]
+        ],
+        resize_keyboard=True
+    )
+    return keyboard
 
+# Payment method selection keyboard
+def get_payment_methods_keyboard():
+    keyboard = ReplyKeyboardMarkup(
+        keyboard=[
+            [KeyboardButton(text="Карта 💳"), KeyboardButton(text="ЕРИП 📲")],
+            [KeyboardButton(text="Назад ⬅️")]
+        ],
+        resize_keyboard=True
+    )
+    return keyboard
 
 @dp.message(CommandStart())
 async def send_welcome(message: Message):
@@ -28,15 +40,30 @@ async def send_welcome(message: Message):
         reply_markup=get_initial_keyboard()
     )
 
-@dp.callback_query(lambda c: c.data == 'tips')
-async def send_payment_details(callback_query: types.CallbackQuery):
-    await callback_query.message.answer("Оплата на чай ☕️: Реквизиты будут скоро добавлены!")
-    await callback_query.answer()
+@dp.message(lambda message: message.text == "Чаюха ☕️")
+async def ask_payment_method(message: Message):
+    await message.answer("Выбери способ оплаты:", reply_markup=get_payment_methods_keyboard())
 
-@dp.callback_query(lambda c: c.data == 'how_to_get')
-async def send_how_to_get(callback_query: types.CallbackQuery):
-    await callback_query.message.answer("Видео, как добраться 📍, скоро будет добавлено!")
-    await callback_query.answer()
+@dp.message(lambda message: message.text == "Карта 💳")
+async def send_card_details(message: Message):
+    await message.answer("Оплата по номеру карты Альфа-банк: 5208 1300 0416 9813")
+
+@dp.message(lambda message: message.text == "ЕРИП 📲")
+async def send_sbp_details(message: Message):
+    await message.answer("Оплата по ЕРИП: Банковские, финансовые услуги → Банки, НКФО → Альфа-Банк → Пополнение счета → Ввести номер телефона → +375292347725")
+
+@dp.message(lambda message: message.text == "Назад ⬅️")
+async def go_back_to_main_menu(message: Message):
+    await message.answer("Возвращаемся в главное меню.", reply_markup=get_initial_keyboard())
+
+@dp.message(lambda message: message.text == "Как добраться 📍")
+async def send_video_instructions(message: Message):
+    video_path = "barbershop_directions.mp4"  # Make sure this file exists in your working directory
+    if os.path.exists(video_path):
+        with open(video_path, "rb") as video:
+            await message.answer_video(video, caption="Вот как к нам добраться!")
+    else:
+        await message.answer("Видео, как добраться 📍, скоро будет добавлено!")
 
 async def main():
     await dp.start_polling(bot)
