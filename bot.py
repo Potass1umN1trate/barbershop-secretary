@@ -13,7 +13,8 @@ def get_initial_keyboard():
     keyboard = ReplyKeyboardMarkup(
         keyboard=[
             [KeyboardButton(text="Чаюха ☕️")],
-            [KeyboardButton(text="Как добраться 📍")]
+            [KeyboardButton(text="Как добраться 📍")],
+            [KeyboardButton(text="Записаться 📝")]
         ],
         resize_keyboard=True
     )
@@ -65,6 +66,14 @@ async def send_video_instructions(message: Message):
         await message.answer_video(video, caption="Вот как к нам добраться!\n 👉 [Петра Мстиславца, 8. Цокольный этаж](https://yandex.by/maps/-/CHg6eVp2)", parse_mode="Markdown")
     else:
         await message.answer("Видео, как добраться 📍, скоро будет добавлено!")
+
+# Handler for "Записаться" button
+@dp.message(lambda message: message.text == "Записаться 📝" or message.text == "Записаться")
+async def book_appointment(message: Message):
+    await message.answer(
+        "Забронировать удобное время можно тут 👉 [Записаться](https://dikidi.net/1865503)",
+        parse_mode="Markdown"
+    )
 
 async def main():
     await dp.start_polling(bot)
