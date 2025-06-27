@@ -1,6 +1,6 @@
 import os
 from aiogram import Bot, Dispatcher, types
-from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, FSInputFile
 from aiogram.filters import CommandStart
 import asyncio
 
@@ -58,10 +58,11 @@ async def go_back_to_main_menu(message: Message):
 
 @dp.message(lambda message: message.text == "Как добраться 📍")
 async def send_video_instructions(message: Message):
-    video_path = "barbershop_directions.mp4"  # Make sure this file exists in your working directory
+    video_path = "barbershop_direction.mov"  # Make sure this file exists in your working directory
     if os.path.exists(video_path):
-        with open(video_path, "rb") as video:
-            await message.answer_video(video, caption="Вот как к нам добраться!")
+        await message.answer("Уже летит... 🚀")
+        video = FSInputFile(video_path)
+        await message.answer_video(video, caption="Вот как к нам добраться!\n 👉 [Петра Мстиславца, 8. Цокольный этаж](https://yandex.by/maps/-/CHg6eVp2)", parse_mode="Markdown")
     else:
         await message.answer("Видео, как добраться 📍, скоро будет добавлено!")
 
