@@ -32,10 +32,16 @@ git clone https://github.com/your-username/dikidi-barber-bot.git
 cd dikidi-barber-bot
 ````
 
-### 2. Создать `.env` файл
+### 2. Создать `docker-compose.yaml` файл
 
 ```env
-BOT_TOKEN=your_telegram_bot_token_here
+version: "3.9"
+
+services:
+  dikidi-bot:
+    build: .
+    environment:
+      - BOT_TOKEN=<bot_token>
 ```
 
 ### 3. Запустить с помощью Docker

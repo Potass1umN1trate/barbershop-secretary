@@ -59,7 +59,7 @@ async def go_back_to_main_menu(message: Message):
 
 @dp.message(lambda message: message.text == "Как добраться 📍")
 async def send_video_instructions(message: Message):
-    video_path = "barbershop_direction.mov"  # Make sure this file exists in your working directory
+    video_path = "barbershop_direction.mp4"  # Make sure this file exists in your working directory
     if os.path.exists(video_path):
         await message.answer("Уже летит... 🚀")
         video = FSInputFile(video_path)

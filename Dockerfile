@@ -5,7 +5,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY barbershop_direction.mov .
+COPY barbershop_direction.mp4 .
 
 COPY bot.py .
 
